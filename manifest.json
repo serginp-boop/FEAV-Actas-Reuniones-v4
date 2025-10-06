@@ -1,0 +1,20 @@
+{
+  "name": "FEAV Control Partido",
+  "short_name": "FEAV",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#d71e2b",
+  "theme_color": "#d71e2b",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

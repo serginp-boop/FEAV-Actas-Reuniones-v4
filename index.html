@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEAV Control Partido</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#d71e2b" />
+</head>
+<body>
+  <header>
+    <img src="logo.JPG" alt="Logo FEAV" class="logo" />
+  </header>
+
+  <main id="pantalla-alineacion">
+    <h2>Configurar alineación</h2>
+    <div id="lista-alineacion">
+      <div class="segmento">
+        <h3>Titulares</h3>
+        <ul id="lista-titulares"></ul>
+      </div>
+      <div class="segmento">
+        <h3>Suplentes</h3>
+        <ul id="lista-suplentes"></ul>
+      </div>
+      <div class="segmento">
+        <h3>No convocados</h3>
+        <ul id="lista-noconvocados"></ul>
+      </div>
+    </div>
+    <div class="fila">
+      <button id="guardar-alineacion" class="full">💾 Guardar alineación</button>
+    </div>
+  </main>
+
+  <main id="pantalla-principal" class="oculto">
+    <div id="cronometro">00:00</div>
+
+    <div class="fila">
+      <button id="inicio" disabled>Inicio contador</button>
+      <button id="fin-parte">Final partes</button>
+      <button id="fin">Final del partido</button>
+    </div>
+
+    <div class="fila">
+      <button data-evento="Gol">Gol</button>
+      <button data-evento="Remate a puerta">Remate a puerta</button>
+      <button data-evento="Remate fuera">Remate fuera</button>
+    </div>
+    <div class="fila">
+      <button data-evento="Tiro Libre">Tiro Libre</button>
+      <button data-evento="Corner">Corner</button>
+      <button data-evento="Penalti">Penalti</button>
+    </div>
+    <div class="fila">
+      <button data-evento="Tarjeta amarilla">Tarjeta amarilla</button>
+      <button data-evento="Tarjeta roja">Tarjeta roja</button>
+      <button data-evento="Fuera de juego">Fuera de juego</button>
+    </div>
+    <div class="fila">
+      <button class="full" data-evento="Cambios">Cambios</button>
+    </div>
+
+    <section id="registro-visual">
+      <h3>Registro</h3>
+      <ul id="lista-eventos"></ul>
+    </section>
+
+    <div class="fila">
+      <button id="opciones" class="full">⚙ Opciones</button>
+    </div>
+  </main>
+
+  <main id="pantalla-quien" class="oculto">
+    <h2 id="titulo-quien">¿Quién?</h2>
+    <div class="fila">
+      <button id="btn-feav">FEAV</button>
+      <button id="btn-rival">Rival</button>
+    </div>
+  </main>
+
+  <main id="pantalla-jugadores" class="oculto">
+    <h2 id="titulo-evento">Selecciona jugador</h2>
+    <div id="lista-jugadores" class="zona"></div>
+    <div class="fila">
+      <button id="volver-jugadores" class="full">⬅ Volver</button>
+    </div>
+  </main>
+
+  <main id="pantalla-cambios" class="oculto">
+    <h2>Cambios</h2>
+    <div class="fila">
+      <div>
+        <h3>Sale</h3>
+        <div id="lista-sale" class="zona"></div>
+      </div>
+      <div>
+        <h3>Entra</h3>
+        <div id="lista-entra" class="zona"></div>
+      </div>
+    </div>
+
+    <div id="preview-equipo">
+      <h3>Vista previa titulares</h3>
+      <ul id="preview-titulares"></ul>
+    </div>
+
+    <div class="fila">
+      <button id="validar-cambios" class="full">✅ Validar cambios</button>
+      <button id="cancelar-cambios" class="full">❌ Cancelar</button>
+    </div>
+  </main>
+
+  <main id="pantalla-opciones" class="oculto">
+    <h2>Opciones</h2>
+    <div class="fila">
+      <button id="exportar" class="full">📤 Exportar CSV Final del partido</button>
+    </div>
+    <div class="fila">
+      <button id="limpiar" class="full">🗑️ Limpiar registro</button>
+    </div>
+    <div class="fila">
+      <button id="gestionar-jugadores" class="full">👥 Gestionar jugadores</button>
+    </div>
+    <div class="fila">
+      <button id="descargar-consolidado">📤 Descargar consolidado en tiempo real</button>
+    </div>
+    <div class="fila">
+      <button id="volver-principal" class="full">⬅ Volver</button>
+
+    </div>
+  </main>
+
+  <main id="pantalla-gestion" class="oculto">
+    <h2>Gestionar jugadores</h2>
+    <ul id="lista-gestion"></ul>
+    <div class="fila">
+      <input id="nuevo-jugador" placeholder="Nuevo jugador" />
+      <button id="agregar-jugador">➕ Agregar</button>
+    </div>
+    <div class="fila">
+      <button id="guardar-jugadores" class="full">💾 Guardar lista</button>
+      <button id="volver-opciones" class="full">⬅ Volver</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
